@@ -82,6 +82,7 @@ export multiplicity
 export normal_form
 export normal_form_with_operation
 export number_of_blocks
+export number_of_exceptional_divisors
 export orientation
 export ParabolicFixedPoint
 export ParabolicFixedPointMinus
@@ -96,6 +97,7 @@ export PP
 export rank
 export ray
 export SingularityType 
+export singularity_kind
 export slope
 export snf
 export snf!

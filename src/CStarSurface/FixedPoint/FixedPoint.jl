@@ -241,6 +241,26 @@ end
 
 
 @doc raw"""
+    singularity_kind(X :: CStarSurface, x :: FixedPoint)
+
+The kind of a log terminal point ``x``: one of `:A`, `:D`, `:E6`, `:E7` and
+`:E8`. For elliptic fixed points, this is read off from the elliptic tuple,
+see Corollary 8.12 of [HaHaSp25](@cite). Bolic fixed points are of kind `:A`.
+
+"""
+function singularity_kind end
+
+
+@doc raw"""
+    number_of_exceptional_divisors(X :: CStarSurface, x :: FixedPoint)
+
+The number of exceptional curves of the minimal resolution of ``x``.
+
+"""
+function number_of_exceptional_divisors end
+
+
+@doc raw"""
     is_log_terminal(X :: CStarSurface, x :: FixedPoint, ε :: Real = 0)
 
 Check whether a point on a ``\mathbb{C}^*``-surface is ``\varepsilon``-log terminal.

@@ -31,3 +31,8 @@ end
 
 is_quasismooth(X :: CStarSurface, x :: BolicFixedPoint) = true
 
+singularity_kind(X :: CStarSurface, x :: BolicFixedPoint) = :A
+
+number_of_exceptional_divisors(X :: CStarSurface, x :: BolicFixedPoint) =
+length(log_canonicities(X, x))
+

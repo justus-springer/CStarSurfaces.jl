@@ -5,6 +5,7 @@ import Base:
 
 import LinearAlgebra:
     UniformScaling,
+    diagm,
     det_bareiss
 
 import StaticArrays:

@@ -46,3 +46,22 @@ end
 end
 
 
+
+@testset "Singularity types" begin
+    # Example 8.15 of [HaHaSp25], as x⁺ of affine C*-surfaces: (l, d, kind, curves, Gorenstein index)
+    examples = [([[2],[2],[2]], [[1],[1],[1]], :D, 4, 3),
+                ([[3],[2],[2]], [[-1],[1],[1]], :D, 4, 4),
+                ([[3],[3],[2]], [[-2],[1],[1]], :E6, 6, 1),
+                ([[4],[3],[2]], [[-3],[1],[1]], :E7, 7, 1),
+                ([[5],[3],[2]], [[-4],[1],[1]], :E8, 8, 1)]
+    for (l, d, kind, n, ι) in examples
+        X, x = cstar_surface(EE, l, d), EllipticFixedPointPlus()
+        @test singularity_kind(X, x) == kind
+        @test number_of_exceptional_divisors(X, x) == n
+        @test gorenstein_index(X, x) == ι
+    end
+    # A non-Gorenstein point of kind E8 with a resolution graph of four curves.
+    X = cstar_surface(EE, [[2,2],[5],[3]], [[3,-3],[4],[2]])
+    @test [(singularity_kind(X, x), number_of_exceptional_divisors(X, x)) for x in fixed_points(X)] ==
+          [(:E8, 4), (:E8, 8), (:A, 3)]
+end
