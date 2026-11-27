@@ -263,7 +263,7 @@ true
 """
 function normal_form_with_operation(X :: CStarSurface{T,C,N,M,R}) where {T <: Integer, C, N, M, R}
     invert = orientation(X) < 0
-    perm = SVector{R,T}(sortperm(invert ? beta_minus(X) : beta_plus(X)))
+    perm = SVector{R,Int}(sortperm(invert ? beta_minus(X) : beta_plus(X)))
     c = SVector{R-1,T}([invert ?
                         ceil(slope(X, perm[i]-1, block_sizes(X)[perm[i]])) :
                         -floor(slope(X, perm[i]-1, 1)) for i = 2 : R])

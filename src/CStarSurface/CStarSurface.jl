@@ -42,7 +42,7 @@ struct CStarSurface{T,C,N,M,R}
 
     function CStarSurface{T,C}(leaf_matrices :: AbstractMatrix{T}...) where {C, T <: Integer}
         R = length(leaf_matrices)
-        block_sizes = SVector{R}([size(V,2) for V ∈ leaf_matrices])
+        block_sizes = SVector{R,T}([size(V,2) for V ∈ leaf_matrices])
         leaf_matrices = map(V ->
             SMatrix{2, size(V,2)}(V[:, sort(1 : size(V,2), by = j -> V[2,j] // V[1,j], rev = true)]),
             leaf_matrices)
@@ -75,7 +75,7 @@ function cstar_surface(C :: CStarSurfaceCase, l :: Vector{Vector{T}}, d :: Vecto
     length(l) == length(d) || error("l and d must have the same length")
     R = length(l)
     length.(l) == length.(d) || error("all entries of l and d must have the same length")
-    block_sizes = SVector{R}(length.(l))
+    block_sizes = SVector{R,T}(length.(l))
     N = sum(block_sizes)
     V = SMatrix{2,N,T}(transpose([vcat(l...) vcat(d...)]))
     return CStarSurface{T,C}(V, block_sizes)
