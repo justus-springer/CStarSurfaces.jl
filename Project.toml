@@ -1,5 +1,5 @@
 name = "CStarSurfaces"
-uuid = "d9e57b9c-945c-49a8-a633-a7fe926ee407"
+uuid = "42ef8a1c-faf6-41db-96e1-562c4470a736"
 authors = ["Justus Springer <justusspringer@gmx.de>"]
 version = "1.0.0-thesis"
 
@@ -8,16 +8,14 @@ LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
 RationalPolygons = "d26dedfb-ad13-44bd-90c7-a2710fa2c005"
 StaticArrays = "90137ffa-7385-5640-81b9-e52037218182"
 
-[sources]
-RationalPolygons = {url = "https://github.com/justus-springer/RationalPolygons.jl", rev = "e1de0a224a25666f9b4a589622f1cd14d3a16469"}
-
 [compat]
 CSV = "0.10.15"
 DataFrames = "1.7.0"
 LinearAlgebra = "1.11.0"
-RationalPolygons = "1.1.0"
+RationalPolygons = "1.2"
 StaticArrays = "1.9.8"
 Test = "1.11.0"
+julia = "1.11"
 
 [extras]
 CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
