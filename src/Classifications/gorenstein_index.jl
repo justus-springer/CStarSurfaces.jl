@@ -159,10 +159,23 @@ function classify_by_gorenstein_index(ι :: T, ::Val{eDeD}) where {T <: Integer}
                 add_if_valid!(res, ι, EE, [[2, 2], [n // 2c], [2]], [[-1, -c - 1], [a * ιp // 4], [1]])
             end
         end
-        if n % 4 == 0
-            for ιh in ιs, c in divisors(n ÷ 4), y = 2 : cld(4c * ιh - a * ιp, -b * ιm) - 1
-                l02 = (y * b * ιm + 4c * ιh) // (a * ιp)
-                add_if_valid!(res, ι, EE, [[y, l02], [2], [2]], [[a * ιp // 4 - y, b * ιm // 4 - l02], [1], [1]])
+        A, B = a * ιp, b * ιm
+        A % 4 == 0 && B % 4 == 0 || continue
+        # Near x⁺ and x⁻, we have -K = div(χ^u) with u⁺ = (A - 4, A - 4, 8) / 2A and
+        # u⁻ = (B - 4, B - 4, 8) / 2B, independently of y.
+        2A ÷ gcd(2A, A - 4, 8) == ιp && 2abs(B) ÷ gcd(2B, B - 4, 8) == ιm || continue
+        g = gcd(A, B)
+        for ιh in ιs, c in divisors(n ÷ 4)
+            # l02 = (y B + 4c ιh) / A is integral if and only if y B ≡ -4c ιh mod A.
+            (4c * ιh) % g == 0 || continue
+            m = A ÷ g
+            y0 = m == 1 ? zero(T) : mod(invmod(B ÷ g, m) * (-4c * ιh ÷ g), m)
+            for y = y0 + m * cld(2 - y0, m) : m : cld(4c * ιh - A, -B) - 1
+                l02 = (y * B + 4c * ιh) ÷ A
+                gcd(y, A ÷ 4) == 1 && gcd(l02, B ÷ 4) == 1 || continue
+                # The local class group of the hyperbolic fixed point in block 0 has order c ιh.
+                lcm(ιp, ιm, c * ιh ÷ gcd(y - l02, (A - B) ÷ 4 - y + l02)) == ι || continue
+                add_if_valid!(res, ι, EE, [[y, l02], [2], [2]], [[A ÷ 4 - y, B ÷ 4 - l02], [1], [1]])
             end
         end
     end
