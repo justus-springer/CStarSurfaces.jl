@@ -65,3 +65,8 @@ end
     @test [(singularity_kind(X, x), number_of_exceptional_divisors(X, x)) for x in fixed_points(X)] ==
           [(:E8, 4), (:E8, 8), (:A, 3)]
 end
+
+@testset "Intrinsic quadrics" begin
+    @test is_intrinsic_quadric(cstar_surface(PE, [[2],[2],[2]], [[-3],[1],[1]]))
+    @test !is_intrinsic_quadric(cstar_surface(EE, [[1,1],[2],[3]], [[0,-1],[1],[1]]))
+end

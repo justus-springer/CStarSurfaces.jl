@@ -206,6 +206,17 @@ end
 
 
 @doc raw"""
+    is_intrinsic_quadric(X :: CStarSurface)
+
+Check whether ``X`` is an intrinsic quadric, i.e. its Cox ring is defined by a
+single quadratic relation.
+
+"""
+is_intrinsic_quadric(X :: CStarSurface) =
+number_of_blocks(X) == 3 && all(i -> sum(ray(X, i, j)[1] for j = 1 : block_sizes(X, i)) == 2, 0 : 2)
+
+
+@doc raw"""
     grading_matrix(X :: CStarSurface)
 
 Return a tuple ``(Q_0,Q_1)`` where ``Q_0`` is the free part and ``Q_1`` is the

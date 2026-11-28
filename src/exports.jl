@@ -62,6 +62,7 @@ export invert_case
 export is_almost_free
 export is_canonical
 export is_factorial
+export is_intrinsic_quadric
 export is_log_canonical
 export is_log_terminal
 export is_normal_form
