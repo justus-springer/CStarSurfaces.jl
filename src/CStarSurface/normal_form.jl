@@ -2,7 +2,7 @@
     mfrak_plus(X :: CStarSurface)
 
 The sum of the rounded down slopes ``\lfloor m_{i1} \rfloor``, see
-Definition ``\ref{def:defining_triple_magic_numbers}``.
+Definition 3.2.20 of [Spr25](@cite).
 
 """
 function mfrak_plus(X :: CStarSurface{T,C}) where {C, T <: Integer}
@@ -15,7 +15,7 @@ end
     mfrak_minus(X :: CStarSurface)
 
 Minus the sum of the rounded up slopes ``\lceil m_{in_i} \rceil``, see
-Definition ``\ref{def:defining_triple_magic_numbers}``.
+Definition 3.2.20 of [Spr25](@cite).
 
 """
 function mfrak_minus(X :: CStarSurface{T,C}) where {C, T <: Integer}
@@ -29,7 +29,7 @@ end
     beta_plus(X :: CStarSurface)
 
 The nested vector with entries ``m_{ij} - \lfloor m_{i1} \rfloor``, see
-Definition ``\ref{def:defining_triple_magic_numbers}``.
+Definition 3.2.20 of [Spr25](@cite).
 It is not yet sorted.
 
 """
@@ -45,7 +45,7 @@ end
     beta_minus(X :: CStarSurface)
 
 The nested vector with entries ``\lceil m_{in_i} \rceil - m_{ij}``, see
-Definition ``\ref{def:defining_triple_magic_numbers}``.
+Definition 3.2.20 of [Spr25](@cite).
 It is not yet sorted.
 
 """
@@ -64,7 +64,7 @@ end
 Check whether two ``\mathbb{C}^*``-surfaces are isomorphic, i.e. whether the
 defining triples are equivalent. This is done by comparing ``(\mathfrak{m}^+, \beta^+)`` and
 ``(\mathfrak{m}^-, \beta^-)``, see
-Lemma ``\ref{lem:admissible_operations_magic_numbers}``.
+Lemma 3.2.21 of [Spr25](@cite).
 
 """
 are_equivalent(X :: CStarSurface{T,C1}, Y :: CStarSurface{T,C2}) where {C1, C2, T <: Integer} =
@@ -76,7 +76,7 @@ are_equivalent(X :: CStarSurface{T,C1}, Y :: CStarSurface{T,C2}) where {C1, C2, 
     orientation(X :: CStarSurface)
 
 The orientation of a ``\mathbb{C}^*``-surface, see Definition
-``\ref{def:defining_triple_orientation}``. This is either ``-1``, ``0``, or ``1``.
+3.2.22 of [Spr25](@cite). This is either ``-1``, ``0``, or ``1``.
 
 """
 function orientation(X :: CStarSurface{T,C}) where {C, T <: Integer}
@@ -94,7 +94,7 @@ end
     is_normal_form(X :: CStarSurface)
 
 Check whether a (defining triple of a) ``\mathbb{C}^*``-surface is in normal form.
-This holds if the following three conditions are satisfied, see Definition ``\ref{def:defining_triple_normal_form}``.
+This holds if the following three conditions are satisfied, see Definition 3.2.24 of [Spr25](@cite).
 
 - The [`orientation`](@ref) is non-negative,
 - [`beta_plus`](@ref) is sorted lexicographically,
@@ -114,10 +114,10 @@ An admissible operation of a ``\mathbb{C}^*``-surface. It consists of three fiel
 - `perm :: SVector{R,Int}`: The permutation to apply to the blocks,
 - `c :: SVector{R,T}`: The coefficients to apply in the addition.
 
-See also Definition ``\ref{def:admissible_operations}`` and Lemma
-``\ref{lem:admissible_operations_normal_form}``. Note that both `perm` and `c` are static vectors of length equal to the number of blocks.
+See also Definition 3.2.8 and Lemma
+3.2.9 of [Spr25](@cite). Note that both `perm` and `c` are static vectors of length equal to the number of blocks.
 In particular, we require that ``c_1 = -(c_2 + \dots + c_r)``
-(in contrast to Section ``\ref{subsec:defining_triples_normal_form}``, the indexation here
+(in contrast to Section 3.2.5 of [Spr25](@cite), the indexation here
 is one-based).
 
 Admissible operations can be applied to ``\mathbb{C}^*``-surfaces using standard Julia call syntax.
@@ -147,7 +147,7 @@ end
 @doc raw"""
     inversion(R :: Int, T :: Type{<:Integer} = Int)
 
-Return an inversion as an admissible operation, see Definition ``\ref{def:admissible_operations}``.
+Return an inversion as an admissible operation, see Definition 3.2.8 of [Spr25](@cite).
 It takes the number of blocks of the
 ``\mathbb{C}^*``-surface and optionally an integer type as input.
 
@@ -175,7 +175,7 @@ AdmissibleOperation{T,R}(true, SVector{R,Int}(1:R), SVector{R,T}(zeros(T,R)))
 @doc raw"""
     permutation(perm :: SVector{R,Int}, T :: Type{<:Integer} = Int) where {R}
 
-Return a permutation as an admissible operation, see Definition ``\ref{def:admissible_operations}``.
+Return a permutation as an admissible operation, see Definition 3.2.8 of [Spr25](@cite).
 
 # Example:
 
@@ -201,7 +201,7 @@ AdmissibleOperation{T,R}(false, perm, SVector{R,T}(zeros(T,R)))
 @doc raw"""
     addition(c :: SVector{R,T}) where {R, T <: Integer}
 
-Return an addition as an admissible operation, see Definition ``\ref{def:admissible_operations}``.
+Return an addition as an admissible operation, see Definition 3.2.8 of [Spr25](@cite).
 
 # Example:
 
@@ -245,7 +245,7 @@ end
     normal_form_with_operation(X :: CStarSurface)
 
 Return a pair ``(Y, \psi)``, where ``\psi`` is an admissible operation turning ``X`` into normal form
-and ``Y = \psi(X)``, see Proposition ``\ref{prp:defining_triple_normal_form_unique}`` 
+and ``Y = \psi(X)``, see Proposition 3.2.25 of [Spr25](@cite) 
 
 # Example:
 
@@ -275,7 +275,7 @@ end
 @doc raw"""
     normal_form(X :: CStarSurface)
 
-Return the normal form of a defining triple of a ``\mathbb{C}^*``-surface, see Proposition ``\ref{prp:defining_triple_normal_form_unique}``.
+Return the normal form of a defining triple of a ``\mathbb{C}^*``-surface, see Proposition 3.2.25 of [Spr25](@cite).
 
 """
 normal_form(X :: CStarSurface) = normal_form_with_operation(X)[1]

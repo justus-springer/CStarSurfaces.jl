@@ -10,8 +10,8 @@ point can be treated uniformly, while elliptic fixed points need to be treated
 differently. Hence we will refer to hyperbolic and parabolic fixed points
 collectively as *bolic* fixed points.
 
-In Subsection ``\ref{doc:Fixed-points}``, we go over the type hierarchy of fixed
-points. In Subsection ``\ref{doc:Local-properties}``, we discuss local properties.
+In Subsection [Fixed points](@ref), we go over the type hierarchy of fixed
+points. In Subsection [Local properties](@ref), we discuss local properties.
 
 ## Fixed points
 

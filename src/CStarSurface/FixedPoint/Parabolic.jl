@@ -36,7 +36,7 @@ end
     parabolic_fixed_points(X :: CStarSurface)
 
 Return all parabolic fixed points of ``X``,
-see Definition ``\ref{def:defining_triple_fixed_points}``.
+see Definition 3.3.6 of [Spr25](@cite).
 
 """
 function parabolic_fixed_points(X :: CStarSurface)

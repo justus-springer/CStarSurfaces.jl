@@ -9,16 +9,16 @@ The type of a ``\mathbb{C}^*`` surface. It has the following type parameters:
   fixed point set of the ``\mathbb{C}^*``-surface, i.e. the existence of elliptic fixed
   points and parabolic fixed point curves.
 - `N :: Int`. The number of rays in the toric ambient variety. This equals ``n_0 + \dots + n_r``
-  in the notation of Section ``\ref{sec:background_cstar_surfaces}``.
+  in the notation of Section 3.1 of [Spr25](@cite).
 - `M :: Int`. This always equals ``2N``.
 - `R :: Int`. The number of arms of the ``\mathbb{C}^*``-surface. This equals ``r+1`` in the
-  notation of Section ``\ref{sec:background_cstar_surfaces}``.
+  notation of Section 3.1 of [Spr25](@cite).
 
 The type itself has two fields:
 
 - `vertex_matrix :: SMatrix{2,N,T,M}`. This contains the main part of the data:
   A ``2 \times N`` integral matrix encoding the entries ``l_{ij}`` and ``d_{ij}`` of the rays
-  of the toric ambient. In the notation of Section ``\ref{sec:background_cstar_surfaces}``,
+  of the toric ambient. In the notation of Section 3.1 of [Spr25](@cite),
   the vertex matrix has the form
   ```math
   \begin{bmatrix}
@@ -27,7 +27,7 @@ The type itself has two fields:
   \end{bmatrix}.
   ```
 - `block_sizes :: SVector{R, T}`. This determines which rays belong to which
-  arm in the toric ambient variety. In the notation of Section ``\ref{sec:background_cstar_surfaces}``,
+  arm in the toric ambient variety. In the notation of Section 3.1 of [Spr25](@cite),
   it is the tuple ``(n_0, \dots, n_r)``.
 
 """
@@ -58,7 +58,7 @@ end
 
 Construct a ``\mathbb{C}^*``-surface from a defining triple. This function
 does not check whether the input data truly is a defining triple in the sense
-of Construction ``\ref{cns:generator_matrix_cstar_surface}``.
+of Construction 3.1.1 of [Spr25](@cite).
 In particular, it is the responsibility of the user to ensure that ``\gcd(l_{ij}, d_{ij}) = 1``,
 that ``\frac{d_{i1}}{l_{i1}} > \dots > \frac{d_{in_i}}{l_{in_i}}`` and that the
 columns of the generator matrix generate ``\mathbb{Q}^{r+1}`` as a convex cone.
@@ -337,7 +337,7 @@ hcat([hcat([embedded_ray(X, i, j) for j = 1 : block_sizes(X)[i+1]]...) for i = 0
 
 The generator matrix of the ambient toric variety of ``X``. The columns of this
 matrix are the primitive ray generators of the fan of the ambient toric
-variety. See Construction ``\ref{cns:generator_matrix_cstar_surface}``.
+variety. See Construction 3.1.1 of [Spr25](@cite).
 
 # Example:
 

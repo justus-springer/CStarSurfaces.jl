@@ -29,7 +29,7 @@ struct EllipticFixedPointMinus <: EllipticFixedPoint end
 @doc raw"""
     elliptic_fixed_points(X :: CStarSurface)
 
-Return all elliptic fixed points of ``X``, see Definition ``\ref{def:defining_triple_fixed_points}``.
+Return all elliptic fixed points of ``X``, see Definition 3.3.6 of [Spr25](@cite).
 
 """
 function elliptic_fixed_points(X :: CStarSurface)

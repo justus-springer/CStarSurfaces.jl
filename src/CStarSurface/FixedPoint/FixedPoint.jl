@@ -3,7 +3,7 @@
 
 Abstract supertype of a fixed point on a ``\mathbb{C}^*``-surface. Here,
 a fixed point is understood to be a formal symbol associated to the
-defining triple, see Definition ``\ref{def:defining_triple_fixed_points}``.
+defining triple, see Definition 3.3.6 of [Spr25](@cite).
 
 This type has the two subtypes [`EllipticFixedPoint`](@ref) and [`BolicFixedPoint`](@ref).
 
@@ -14,7 +14,7 @@ abstract type FixedPoint end
 @doc raw"""
     fixed_points(X :: CStarSurface)
 
-Return all fixed points of ``X``, see Definition ``\ref{def:defining_triple_fixed_points}``.
+Return all fixed points of ``X``, see Definition 3.3.6 of [Spr25](@cite).
 
 # Example:
 
@@ -45,7 +45,7 @@ end
     toric_chart(X :: CStarSurface, x :: FixedPoint)
 
 Return the generator matrix of the toric chart around a fixed point.
-This is the local generator matrix, as in Definition ``\ref{def:defining_triple_local_generator_matrix}``.
+This is the local generator matrix, as in Definition 3.3.7 of [Spr25](@cite).
 
 # Example:
 
@@ -88,7 +88,7 @@ function gorenstein_index end
     multiplicity(X :: CStarSurface, x :: FixedPoint)
 
 Return the order of the local class group at the point ``x``, see Definition
-``\ref{def:defining_triple_local_multiplicity}``.
+3.3.8 of [Spr25](@cite).
 
 # Example:
 

@@ -1,16 +1,16 @@
 # CStar Surfaces
  
 This section documents the main functionality around ``\mathbb{C}^*``-surfaces
-and their global properties. In Subsection ``\ref{doc:The-CStarSurface-type}``,
+and their global properties. In Subsection [The `CStarSurface` type](@ref),
 we introduce the type `CStarSurface`, which is modeled by defining triples.
-Subsection ``\ref{doc:Global-properties}`` goes over functions computing global
+Subsection [Global properties](@ref) goes over functions computing global
 invariants. Finally, Subsection
-``\ref{doc:Admissible-operations-and-the-normal-form}`` is about the normal
+[Admissible operations and the normal form](@ref) is about the normal
 form.
 
 ## The `CStarSurface` type
 
-Recall from Section ``\ref{sec:background_cstar_surfaces}`` that a
+Recall from Section 3.1 of [Spr25](@cite) that a
 ``\mathbb{C}^*``-surface can be described by a defining triple ``(\mathfrak{c},
 l, d)`` together with a coefficient matrix ``A \in \mathbb{C}^{2 \times n}``.
 In `CStarSurfaces.jl`, we model only the defining triple and ignore the
@@ -22,12 +22,11 @@ coefficient matrices.
 
 Since Julia's indexing of vectors is one-based, the convention for numbering the
 blocks used by `CStarSurfaces.jl` differs from the one used throughout Chapter
-``\ref{chp:log_del_pezzo_c_star_surfaces}``. In particular, we write ``R`` for the
+3 of [Spr25](@cite). In particular, we write ``R`` for the
 number of blocks, which equals ``r+1`` in the notation of Construction
-``\ref{cns:generator_matrix_cstar_surface}``. For some user-facing functions,
+3.1.1 of [Spr25](@cite). For some user-facing functions,
 like [`l`](@ref), [`d`](@ref) and [`block_sizes`](@ref), we add an offset to
-match the convention used in Chapter
-``\ref{chp:log_del_pezzo_c_star_surfaces}``.
+match the convention used there.
 
 Like the polygon type in `RationalPolygons.jl`, we use statically sized matrices
 for the defining data of a ``\mathbb{C}^*``-surface. This means the type will
@@ -61,7 +60,7 @@ l_minus
 We describe functions that compute global properties of
 ``\mathbb{C}^*``-surfaces. For the [`class_group`](@ref), [`multiplicity`](@ref)
 and [`picard_index`](@ref), we refer to Section
-``\ref{subsec:defining_triple_picard_group}`` and [HaHaSp25](@cite) for more
+3.3.1 of [Spr25](@cite) and to [HaHaSp25](@cite) for more
 details. For other properties, like [`gorenstein_index`](@ref),
 [`is_quasismooth`](@ref), [`is_log_terminal`](@ref), [`log_canonicity`](@ref),
 and [`degree`](@ref), we refer to [HaHaSp25](@cite).
@@ -86,7 +85,7 @@ degree(X :: CStarSurface{T}) where {T <: Integer}
 ## Admissible operations and the normal form
 
 We provide an implementation of the normal form for defining triples from
-Section ``\ref{sec:cstar_surface_normal_form}``.
+Section 3.2 of [Spr25](@cite).
 
 ```@docs
 mfrak_plus

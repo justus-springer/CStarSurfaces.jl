@@ -1,11 +1,11 @@
-This appendix serves as a reference for `CStarSurfaces.jl`, a Julia package for
+This is the documentation of `CStarSurfaces.jl`, a Julia package for
 computations with rational projective ``\mathbb{C}^*``-surfaces using their
-combinatorial description. It is built on top of `RationalPolygons.jl`, which is
-described in Appendix ``\ref{apx:julia_rational_polygons}``. 
+combinatorial description. It is built on top of
+[`RationalPolygons.jl`](https://justus-springer.github.io/RationalPolygons.jl/stable).
 
 Let us give an impression of `CStarSurfaces.jl` by means of an example session.
 After loading in the package, we can create a `CStarSurface` by providing a
-defining triple as in Construction ``\ref{cns:generator_matrix_cstar_surface}``.
+defining triple as in Construction 3.1.1 of [Spr25](@cite).
 
 
 ```@repl quick_start
@@ -52,15 +52,6 @@ pretty_table([f(X,x) for x in xs, f in fs]; header)
 
 Here, a log canonicity value of `1//0` (infinity by Julia's convention) is used
 for smooth points.
-
-This documentation is generated directly from the docstrings of the package's
-source code. An online version is available on its GitHub page
-[CStarSurfaces_jl](@cite). Every documented item includes a clickable
-[`source`](https://github.com/justus-springer/CStarSurfaces.jl/blob/v1.0.0-thesis/docs/src/index.md?plain=1#L59)
-link that directs to
-the corresponding line in the source code where it is defined. The content here
-refers to version `v1.0.0-thesis` of `CStarSurfaces.jl`. All example sessions have been
-tested and verified to work with this version.
 
 ```@bibliography
 ```

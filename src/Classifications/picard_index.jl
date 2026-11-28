@@ -35,7 +35,7 @@ end
 A simple struct with two fields `val :: T` and `eq :: Bool`. If `eq` is true, it is
 understood to be the condition that a variable equals `val`. If `eq` is false, it is
 the condition that a variable is at least `val`. This is used to encode the different
-subcases of the classification, see Table ``\ref{tbl:cstar_surface_log_terminal_cases}``.
+subcases of the classification, see Table 3.4 of [Spr25](@cite).
 
 See also the constructors [`eq`](@ref) and [`geq`](@ref).
 
@@ -79,7 +79,7 @@ end
 An enum type with values `eAeA`, `eAeD`, `eDeD`, `eAeE`, `eDeE`, `eEeE`, `eDp`, `eEp`.
 This encodes the possible singularity types in the classification of
 log del Pezzo ``\mathbb{C}^*``-surfaces of Picard number one, see Table
-``\ref{tbl:cstar_surface_log_terminal_cases}``.
+3.4 of [Spr25](@cite).
 
 """
 @enum SingularityType eAeA eAeD eDeD eAeE eDeE eEeE eDp eEp
@@ -163,7 +163,7 @@ of this singularity type are computed.
 
 There are ``7137`` surfaces of Picard index at most ``500``. There are no
 surfaces of Picard index ``31`` or ``127``, see also Theorem
-``\ref{thm:cstar_surface_mersenne_prime_madness}``.
+3.4.12 of [Spr25](@cite).
 
 ```jldoctest
 julia> Xss = classify_by_picard_index.(1:500);
@@ -189,7 +189,7 @@ end
 @doc raw"""
     classify_ee_from_l0(p :: T, l01 :: T, l02 :: T, ls_bounds :: VarBound{T}...) where {T <: Integer}
 
-An implementation of Algorithm ``\ref{alg:cstar_surface_picard_number_one_ee_from_l0}``.
+An implementation of Algorithm 3.4.3 of [Spr25](@cite).
 For the entries ``l_1, \dots, l_r``, one can provide either lower bounds or fixed values with
 [`VarBound`](@ref).
 
@@ -246,7 +246,7 @@ end
 @doc raw"""
     classify_ee_from_ls(p :: T, l01_bound :: VarBound{T}, l02_bound :: VarBound{T}, ls :: T...) where {T <: Integer}
 
-An implementation of Algorithm ``\ref{alg:cstar_surface_picard_number_one_ee_from_ls}``.
+An implementation of Algorithm 3.4.4 of [Spr25](@cite).
 For the entries ``l_{01}`` and ``l_{02}``, one can provide either lower bounds or fixed values with
 [`VarBound`](@ref).
 
@@ -310,7 +310,7 @@ end
 @doc raw"""
     classify_pe(p :: T, ls_bounds :: VarBound{T}...) where {T <: Integer}
 
-An implementation of Algorithm ``\ref{alg:cstar_surface_picard_number_one_pe_from_ls}``. For
+An implementation of Algorithm 3.4.6 of [Spr25](@cite). For
 the entries ``l_0, \dots, l_r``, one can provide either lower bounds or fixed values with
 [`VarBound`](@ref).
 

@@ -50,7 +50,7 @@ C == PP || C == EP
 @doc raw"""
     invert_case(C :: CStarSurfaceCase, invert :: Bool = true)
 
-Invert a case, see Definition ``\ref{def:admissible_operations}``.
+Invert a case, see Definition 3.2.8 of [Spr25](@cite).
 It sends `EE` to `EE`, `PE` to `EP`, `EP` to `PE` and `PP` to `PP`.
 If `invert` is set to false, it just returns the given case.
 

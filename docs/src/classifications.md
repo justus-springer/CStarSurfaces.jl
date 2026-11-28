@@ -1,7 +1,7 @@
 # Classifications
 
 We provide implementations of the classification algorithms by
-Picard index from Section ``\ref{sec:cstar_surface_classifications_by_picard_index}``.
+Picard index from Section 3.4 of [Spr25](@cite).
 
 ```@docs
 decompositions

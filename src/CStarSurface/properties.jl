@@ -2,7 +2,7 @@
     class_group(X :: CStarSurface)
 
 Return the divisor class group of ``X``.
-See Definition ``\ref{def:defining_triple_class_group}``.
+See Definition 3.3.1 of [Spr25](@cite).
 
 # Example:
 
@@ -32,7 +32,7 @@ multiplicity(X :: CStarSurface) = torsion_order(class_group(X))
 
 Return the index of the Picard group inside the divisor class group of ``X``.
 This equals the product of all local multiplicities divided by the global multiplicity, see
-Theorem ``\ref{thm:picard_index_formula_defining_triples}``.
+Theorem 3.3.13 of [Spr25](@cite).
 
 # Example:
 
@@ -286,7 +286,7 @@ is_combinatorially_minimal(X :: CStarSurface) = all(≥(0), diag(intersection_ma
 
 Return a tuple ``(Q_0,Q_1)`` where ``Q_0`` is the free part and ``Q_1`` is the
 torsion part of the grading matrix associated to ``X``.
-See Definition ``\ref{def:defining_triple_class_group}``.
+See Definition 3.3.1 of [Spr25](@cite).
 
 """
 function grading_matrix(X :: CStarSurface{T,C,N,M,R}) where {C, T <: Integer, N, M, R}
@@ -305,7 +305,7 @@ end
     grading_matrix_free_part(X :: CStarSurface)
 
 Return the free part of the grading matrix associated to ``X``.
-See Definition ``\ref{def:defining_triple_class_group}``.
+See Definition 3.3.1 of [Spr25](@cite).
 
 
 # Example:
@@ -328,7 +328,7 @@ grading_matrix_free_part(X :: CStarSurface) = grading_matrix(X)[1]
     grading_matrix_torsion_part(X :: CStarSurface)
 
 Return the torsion part of the grading matrix associated to ``X``.
-See Definition ``\ref{def:defining_triple_class_group}``.
+See Definition 3.3.1 of [Spr25](@cite).
 
 # Example:
 
