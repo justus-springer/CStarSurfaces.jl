@@ -53,6 +53,8 @@ sum_of_maximal_slopes
 sum_of_minimal_slopes
 l_plus
 l_minus
+d_plus
+d_minus
 ```
 
 ## Global properties
@@ -83,6 +85,7 @@ degree(X :: CStarSurface{T}) where {T <: Integer}
 intersection_matrix
 is_intrinsic_quadric
 is_combinatorially_minimal
+is_del_pezzo
 ```
 
 ## Admissible operations and the normal form

@@ -430,3 +430,27 @@ function l_minus(X :: CStarSurface)
     return sum(1 .// ls) - r + 1
 end
 
+
+@doc raw"""
+    d_plus(X :: CStarSurface)
+
+The rational number ``\mathfrak{d}^+ := \mathfrak{m}^+ / \ell^+``, see
+Construction 9.12 of [HaHaSp25](@cite). If ``X`` has an elliptic fixed point
+``x^+``, then ``(0, \dots, 0, \mathfrak{d}^+)`` is a vertex of the anticanonical
+complex of ``X``.
+
+"""
+d_plus(X :: CStarSurface) = sum_of_maximal_slopes(X) // l_plus(X)
+
+
+@doc raw"""
+    d_minus(X :: CStarSurface)
+
+The rational number ``\mathfrak{d}^- := \mathfrak{m}^- / \ell^-``, see
+Construction 9.12 of [HaHaSp25](@cite). If ``X`` has an elliptic fixed point
+``x^-``, then ``(0, \dots, 0, \mathfrak{d}^-)`` is a vertex of the anticanonical
+complex of ``X``.
+
+"""
+d_minus(X :: CStarSurface) = sum_of_minimal_slopes(X) // l_minus(X)
+

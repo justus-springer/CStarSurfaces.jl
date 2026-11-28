@@ -24,6 +24,8 @@ export cstar_surface
 export CStarSurface
 export CStarSurfaceCase 
 export d
+export d_minus
+export d_plus
 export decompositions
 export degree
 export discrepancies
@@ -64,6 +66,7 @@ export invert_case
 export is_almost_free
 export is_canonical
 export is_combinatorially_minimal
+export is_del_pezzo
 export is_factorial
 export is_intrinsic_quadric
 export is_log_canonical

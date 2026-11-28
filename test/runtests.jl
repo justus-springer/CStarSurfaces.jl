@@ -105,3 +105,14 @@ end
         @test all(X -> gorenstein_index(X) == ι && rank(class_group(X)) == 1 && is_log_terminal(X), Xs)
     end
 end
+
+@testset "Del Pezzo surfaces and the anticanonical complex" begin
+    @test all(is_del_pezzo, Xs)
+    @test !is_del_pezzo(cstar_surface(PE, [[1], [2], [2]], [[3], [1], [1]]))
+    # The surfaces of Example 12.11 of [HaHaSp25].
+    for k = 1 : 3
+        X = cstar_surface(EE, [[1, 1] for _ in 1 : 4k], [[2k, 2k - 1], [[0, -1] for _ in 2 : 4k]...])
+        @test d_plus(X) == k && d_minus(X) == -k
+        @test is_del_pezzo(X) && log_canonicity(X) == 1 // k && rank(class_group(X)) == 4k
+    end
+end

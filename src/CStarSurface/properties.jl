@@ -282,6 +282,23 @@ is_combinatorially_minimal(X :: CStarSurface) = all(≥(0), diag(intersection_ma
 
 
 @doc raw"""
+    is_del_pezzo(X :: CStarSurface)
+
+Check whether ``X`` is a del Pezzo surface, i.e. its anticanonical divisor is
+ample. By Kleiman's criterion, this means that ``-K_X`` has positive intersection
+with every torus invariant curve, see Proposition 9.4 of [HaHaSp25](@cite).
+
+"""
+function is_del_pezzo(X :: CStarSurface)
+    r = number_of_blocks(X) - 1
+    K = [[(r-1) * ray(X, 0, j)[1] - 1 for j = 1 : block_sizes(X, 0)] ;
+         [-1 for i = 1 : r for j = 1 : block_sizes(X, i)] ;
+         fill(-1, has_parabolic_fixed_point_curve_plus(X) + has_parabolic_fixed_point_curve_minus(X))]
+    return all(<(0), intersection_matrix(X) * K)
+end
+
+
+@doc raw"""
     grading_matrix(X :: CStarSurface)
 
 Return a tuple ``(Q_0,Q_1)`` where ``Q_0`` is the free part and ``Q_1`` is the
