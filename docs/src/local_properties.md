@@ -15,10 +15,21 @@ points. In Subsection [Local properties](@ref), we discuss local properties.
 
 ## Fixed points
 
-The following graph summarizes the different fixed point types and their subtype
-relations. Abstract types have dashed boundaries.
+The following tree summarizes the different fixed point types and their subtype
+relations. `FixedPoint`, `EllipticFixedPoint`, `BolicFixedPoint` and
+`ParabolicFixedPoint` are abstract types.
 
-FIXEDPOINTGRAPH
+```
+FixedPoint
+├── EllipticFixedPoint
+│   ├── EllipticFixedPointPlus
+│   └── EllipticFixedPointMinus
+└── BolicFixedPoint
+    ├── HyperbolicFixedPoint
+    └── ParabolicFixedPoint
+        ├── ParabolicFixedPointPlus
+        └── ParabolicFixedPointMinus
+```
 
 ```@docs
 FixedPoint
