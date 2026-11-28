@@ -47,7 +47,7 @@ We can arrange their local properties into a pretty table as follows:
 using PrettyTables
 fs = [(X,x) -> x, class_group, gorenstein_index, log_canonicity, is_smooth, is_canonical];
 header = ["Point", "Class group", "Gorenstein index", "Log canonicity", "smooth?", "canonical?"];
-pretty_table([f(X,x) for x in xs, f in fs]; header)
+pretty_table([f(X,x) for x in xs, f in fs]; column_labels = header, fit_table_in_display_horizontally = false)
 ```
 
 Here, a log canonicity value of `1//0` (infinity by Julia's convention) is used
