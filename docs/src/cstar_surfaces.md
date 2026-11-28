@@ -80,6 +80,9 @@ log_canonicity(X :: CStarSurface)
 is_log_canonical(X :: CStarSurface)
 is_log_terminal(X :: CStarSurface)
 degree(X :: CStarSurface{T}) where {T <: Integer}
+intersection_matrix
+is_intrinsic_quadric
+is_combinatorially_minimal
 ```
 
 ## Admissible operations and the normal form

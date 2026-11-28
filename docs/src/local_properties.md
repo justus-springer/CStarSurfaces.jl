@@ -63,4 +63,6 @@ is_log_terminal
 is_log_canonical
 is_terminal
 is_canonical
+singularity_kind
+number_of_exceptional_divisors
 ```
