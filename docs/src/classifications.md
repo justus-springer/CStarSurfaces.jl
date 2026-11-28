@@ -2,7 +2,8 @@
 
 We provide implementations of the classification algorithms by
 Picard index from Section 3.4 of [Spr25](@cite) and by Gorenstein index from
-[HaHaHaSp25](@cite).
+[HaHaHaSp25](@cite), as well as the classification of combinatorially minimal
+``1/k``-log canonical surfaces from Section 11 of [HaHaSp25](@cite).
 
 ```@docs
 decompositions
@@ -16,4 +17,5 @@ classify_pe
 SingularityType
 classify_by_picard_index
 classify_by_gorenstein_index
+classify_combinatorially_minimal
 ```

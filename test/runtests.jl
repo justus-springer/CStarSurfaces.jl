@@ -116,3 +116,12 @@ end
         @test is_del_pezzo(X) && log_canonicity(X) == 1 // k && rank(class_group(X)) == 4k
     end
 end
+
+@testset "Combinatorially minimal 1/k-log canonical surfaces" begin
+    # Theorem 11.3 of [HaHaSp25].
+    for (k, n) in [(1, 15), (2, 67)]
+        Xs = classify_combinatorially_minimal(k)
+        @test length(Xs) == n
+        @test all(X -> is_del_pezzo(X) && log_canonicity(X) ≥ 1 // k && is_combinatorially_minimal(X), Xs)
+    end
+end

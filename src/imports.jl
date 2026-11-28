@@ -32,4 +32,7 @@ import RationalPolygons:
     cls_cone_normal_form,
     hirzebruch_jung,
     degree,
-    is_smooth
+    is_smooth,
+    classify_polygons_genus_one,
+    euclidean_area,
+    number_of_vertices
