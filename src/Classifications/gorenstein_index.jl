@@ -128,14 +128,35 @@ end
 
 function classify_by_gorenstein_index(ι :: T, ::Val{eAeD}) where {T <: Integer}
     res, ιs = Set{CStarSurface{T}}(), divisors(ι)
-    for ιp in ιs, ιm in ιs, ιh in ιs, b in (-2, -4)
-        for a in (1, 2, 4), c in divisors(a * ιp - b * ιm)
-            y = (b * ιm + 4c * ιh) // (a * ιp)
-            add_if_valid!(res, ι, EE, [[1, y], [2], [2]], [[0, -c * ιh], [a * ιp // 2 - 1], [1]])
+    for ιp in ιs, ιm in ιs, b in (-2, -4)
+        B = b * ιm
+        # l = ((1, y), 2, 2), d = ((0, -c ιh), (A/2 - 1), (1)), y = (B + 4c ιh) / A.
+        # Near x⁺ and x⁻, we have -K = div(χ^u) with u⁺ = (4 - A, A - 4, 8) / 2A and
+        # u⁻ = (B - 2A + 4, B - 4, 8) / 2B, while the hyperbolic fixed point in block 0
+        # has local class group of order c ιh. Primitivity of (2, A/2 - 1) needs 4 | A.
+        for a in (1, 2, 4)
+            A = a * ιp
+            A % 4 == 0 && 2A ÷ gcd(2A, A - 4, 8) == ιp && 2abs(B) ÷ gcd(2B, B - 2A + 4, B - 4, 8) == ιm || continue
+            for c in divisors(A - B), ιh in ιs
+                y, r = divrem(B + 4c * ιh, A)
+                r == 0 && y ≥ 2 && gcd(y, c * ιh) == 1 || continue
+                lcm(ιp, ιm, c * ιh ÷ gcd(y - 1, c * ιh)) == ι || continue
+                add_if_valid!(res, ι, EE, [[1, y], [2], [2]], [[0, -c * ιh], [A ÷ 2 - 1], [1]])
+            end
         end
-        for a in divisors(4ιh - b * ιm)
-            y = (2a * ιp - b * ιm) // (2ιh)
-            add_if_valid!(res, ι, EE, [[1, 2], [y], [2]], [[0, -ιh], [a * ιp // 2 - (2a * ιp - b * ιm) // (4ιh)], [1]])
+        # l = ((1, 2), y, 2), d = ((0, -ιh), ((A - y)/2), (1)), y = (2A - B) / 2ιh.
+        # Here u⁺ = (y + 2 - A, A - y - 2, 2y + 4) / 2A and u⁻ = (4 - 4ιh, B - 4, 8) / 2B,
+        # and the hyperbolic fixed point in block 0 has Gorenstein index ιh.
+        for ιh in ιs
+            isodd(ιh) && lcm(ιp, ιm, ιh) == ι || continue
+            2abs(B) ÷ gcd(2B, 4 - 4ιh, B - 4, 8) == ιm || continue
+            for a in divisors(4ιh - B)
+                A = a * ιp
+                y, r = divrem(2A - B, 2ιh)
+                r == 0 && y ≥ 2 && iseven(A - y) || continue
+                2A ÷ gcd(2A, A - y - 2, 2y + 4) == ιp || continue
+                add_if_valid!(res, ι, EE, [[1, 2], [y], [2]], [[0, -ιh], [(A - y) ÷ 2], [1]])
+            end
         end
     end
     return collect(res)
