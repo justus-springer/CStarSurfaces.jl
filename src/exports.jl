@@ -57,10 +57,12 @@ export has_parabolic_fixed_point_curve_minus
 export has_parabolic_fixed_point_curve_plus
 export HyperbolicFixedPoint
 export hyperbolic_fixed_points
+export intersection_matrix
 export inversion
 export invert_case
 export is_almost_free
 export is_canonical
+export is_combinatorially_minimal
 export is_factorial
 export is_intrinsic_quadric
 export is_log_canonical

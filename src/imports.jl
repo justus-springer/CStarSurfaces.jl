@@ -5,6 +5,7 @@ import Base:
 
 import LinearAlgebra:
     UniformScaling,
+    diag,
     diagm,
     det_bareiss
 

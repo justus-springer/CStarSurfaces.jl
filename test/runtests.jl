@@ -47,6 +47,16 @@ end
 
 
 
+@testset "Intersection matrix" begin
+    for X in Xs
+        r = number_of_blocks(X) - 1
+        K = [[(r-1) * ray(X, 0, j)[1] - 1 for j = 1 : block_sizes(X, 0)] ;
+             [-1 for i = 1 : r for j = 1 : block_sizes(X, i)] ;
+             fill(-1, has_parabolic_fixed_point_curve_plus(X) + has_parabolic_fixed_point_curve_minus(X))]
+        @test transpose(K) * intersection_matrix(X) * K == degree(X)
+    end
+end
+
 @testset "Singularity types" begin
     # Example 8.15 of [HaHaSp25], as x⁺ of affine C*-surfaces: (l, d, kind, curves, Gorenstein index)
     examples = [([[2],[2],[2]], [[1],[1],[1]], :D, 4, 3),
@@ -69,4 +79,11 @@ end
 @testset "Intrinsic quadrics" begin
     @test is_intrinsic_quadric(cstar_surface(PE, [[2],[2],[2]], [[-3],[1],[1]]))
     @test !is_intrinsic_quadric(cstar_surface(EE, [[1,1],[2],[3]], [[0,-1],[1],[1]]))
+end
+
+@testset "Combinatorial minimality" begin
+    @test is_combinatorially_minimal(cstar_surface(EE, [[1,1],[2],[3]], [[0,-1],[1],[1]]))
+    # A curve of self intersection zero is not contractible, see Remark 10.19 of [HaHaSp25].
+    @test is_combinatorially_minimal(cstar_surface(EE, [[2,1],[2,1],[2]], [[-1,-1],[1,0],[1]]))
+    @test !is_combinatorially_minimal(cstar_surface(EE, [[1,1],[1,1],[2]], [[0,-1],[0,-1],[1]]))
 end

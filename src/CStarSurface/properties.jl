@@ -216,6 +216,71 @@ is_intrinsic_quadric(X :: CStarSurface) =
 number_of_blocks(X) == 3 && all(i -> sum(ray(X, i, j)[1] for j = 1 : block_sizes(X, i)) == 2, 0 : 2)
 
 
+# The numbers 𝓂_{ij}, j = 0, …, n_i, from Summary 7.7 of [HaHaSp25].
+function mcal(X :: CStarSurface{T}, i :: Int, j :: Int) where {T <: Integer}
+    n = block_sizes(X, i)
+    j == 0 && return has_elliptic_fixed_point_plus(X) ? -1 // sum_of_maximal_slopes(X) : zero(Rational{T})
+    j == n && return has_elliptic_fixed_point_minus(X) ? 1 // sum_of_minimal_slopes(X) : zero(Rational{T})
+    return 1 // (slope(X, i, j) - slope(X, i, j+1))
+end
+
+
+@doc raw"""
+    intersection_matrix(X :: CStarSurface)
+
+The intersection numbers of the torus invariant curves of ``X``, see Summary 7.7
+of [HaHaSp25](@cite). The curves ``D_{ij}`` come in the order of the columns of
+the generator matrix, followed by ``D^+`` and ``D^-`` if present.
+
+"""
+function intersection_matrix(X :: CStarSurface{T}) where {T <: Integer}
+    r, ns = number_of_blocks(X) - 1, block_sizes(X)
+    index(i, j) = sum(ns[1 : i]) + j
+    l(i, j) = ray(X, i, j)[1]
+    n = sum(ns)
+    plus, minus = has_parabolic_fixed_point_curve_plus(X), has_parabolic_fixed_point_curve_minus(X)
+    I = zeros(Rational{T}, n + plus + minus, n + plus + minus)
+
+    for i = 0 : r, j = 1 : ns[i+1]
+        I[index(i, j), index(i, j)] = -(mcal(X, i, j-1) + mcal(X, i, j)) // l(i, j)^2
+        j < ns[i+1] && (I[index(i, j), index(i, j+1)] = mcal(X, i, j) // (l(i, j) * l(i, j+1)))
+    end
+
+    # Top and bottom curves of different arms meet in x⁺ and x⁻ respectively.
+    # Both happens for n_i = n_k = 1, so we add up.
+    for i = 0 : r, k = i+1 : r
+        I[index(i, 1), index(k, 1)] -= mcal(X, i, 0) // (l(i, 1) * l(k, 1))
+        I[index(i, ns[i+1]), index(k, ns[k+1])] -= mcal(X, i, ns[i+1]) // (l(i, ns[i+1]) * l(k, ns[k+1]))
+    end
+
+    if plus
+        I[n+1, n+1] = -sum_of_maximal_slopes(X)
+        for i = 0 : r
+            I[index(i, 1), n+1] = 1 // l(i, 1)
+        end
+    end
+    if minus
+        I[end, end] = sum_of_minimal_slopes(X)
+        for i = 0 : r
+            I[index(i, ns[i+1]), end] = 1 // l(i, ns[i+1])
+        end
+    end
+
+    return I + transpose(I) - diagm(diag(I))
+end
+
+
+@doc raw"""
+    is_combinatorially_minimal(X :: CStarSurface)
+
+Check whether every contraction of ``X`` is an isomorphism. By Remark 10.19 of
+[HaHaSp25](@cite), this means that no torus invariant curve has negative self
+intersection.
+
+"""
+is_combinatorially_minimal(X :: CStarSurface) = all(≥(0), diag(intersection_matrix(X)))
+
+
 @doc raw"""
     grading_matrix(X :: CStarSurface)
 
