@@ -20,5 +20,6 @@ include("CStarSurface/FixedPoint/Parabolic.jl")
 include("CStarSurface/FixedPoint/Hyperbolic.jl")
 
 include("Classifications/picard_index.jl")
+include("Classifications/gorenstein_index.jl")
 
 end

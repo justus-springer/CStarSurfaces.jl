@@ -87,3 +87,13 @@ end
     @test is_combinatorially_minimal(cstar_surface(EE, [[2,1],[2,1],[2]], [[-1,-1],[1,0],[1]]))
     @test !is_combinatorially_minimal(cstar_surface(EE, [[1,1],[1,1],[2]], [[0,-1],[0,-1],[1]]))
 end
+
+@testset "Classification by Gorenstein index" begin
+    # Numbers of quasismooth surfaces in the classification of [HaHaHaSp25].
+    numbers = [4, 6, 17, 13, 47, 21, 63, 36, 64, 45, 127, 37, 116, 77, 107]
+    for ι = 1 : 15
+        Xs = classify_by_gorenstein_index(ι, Val(eAeA))
+        @test length(Xs) == numbers[ι]
+        @test all(X -> gorenstein_index(X) == ι && rank(class_group(X)) == 1 && is_quasismooth(X) && is_log_terminal(X), Xs)
+    end
+end
