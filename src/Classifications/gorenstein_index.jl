@@ -220,3 +220,23 @@ function classify_by_gorenstein_index(ι :: T, ::Val{eEp}) where {T <: Integer}
     return collect(res)
 end
 
+
+@doc raw"""
+    classify_by_gorenstein_index(ι :: T) where {T <: Integer}
+
+Return all non-toric, log del Pezzo ``\mathbb{C}^*``-surfaces of Picard number
+one and Gorenstein index ``ι``, in normal form, see [HaHaHaSp25](@cite). The
+subcases of quasismooth surfaces (`eAeA`) and non-quasismooth ones follow
+Algorithm 6.12 and Proposition 6.13 there. A single subcase can be classified
+with `classify_by_gorenstein_index(ι, Val(st))` for `st` a [`SingularityType`](@ref).
+
+# Example:
+
+```jldoctest
+julia> sum(ι -> length(classify_by_gorenstein_index(ι)), 1 : 20)
+2110
+```
+
+"""
+classify_by_gorenstein_index(ι :: T) where {T <: Integer} =
+vcat([classify_by_gorenstein_index(ι, Val(st)) for st in instances(SingularityType)]...)

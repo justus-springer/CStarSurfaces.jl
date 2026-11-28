@@ -96,4 +96,12 @@ end
         @test length(Xs) == numbers[ι]
         @test all(X -> gorenstein_index(X) == ι && rank(class_group(X)) == 1 && is_quasismooth(X) && is_log_terminal(X), Xs)
     end
+    # Numbers of all surfaces in the classification of [HaHaHaSp25].
+    numbers = [13, 10, 36, 25, 80, 37, 100, 56, 109, 71, 176, 85, 158, 105, 200]
+    for ι = 1 : 15
+        Xs = classify_by_gorenstein_index(ι)
+        @test length(Xs) == numbers[ι]
+        @test allunique(Xs)
+        @test all(X -> gorenstein_index(X) == ι && rank(class_group(X)) == 1 && is_log_terminal(X), Xs)
+    end
 end
