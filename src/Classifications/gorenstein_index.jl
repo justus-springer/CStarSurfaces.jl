@@ -86,3 +86,137 @@ function classify_by_gorenstein_index(ι :: T, ::Val{eAeA}) where {T <: Integer}
     end
     return collect(res)
 end
+
+
+# Add the normal form of the C*-surface with the given defining data to `res`
+# if the data is integral and irredundant, defines a non-quasismooth
+# C*-surface with x⁺ (and x⁻ in case EE) and the surface has Gorenstein index ι.
+function add_if_valid!(res, ι :: T, C, l, d) where {T <: Integer}
+    all(isinteger, Iterators.flatten(l)) && all(isinteger, Iterators.flatten(d)) || return
+    l, d = [T.(li) for li in l], [T.(di) for di in d]
+    all(li -> all(≥(1), li) && (length(li) > 1 || li[1] ≥ 2), l) || return
+    all(i -> all(j -> gcd(l[i][j], d[i][j]) == 1, eachindex(l[i])), eachindex(l)) || return
+    all(i -> allunique(d[i] .// l[i]), eachindex(l)) || return
+    X = CStarSurface{T,C}([permutedims([li di]) for (li, di) in zip(l, d)]...)
+    sum_of_maximal_slopes(X) > 0 || return
+    C == EE && (sum_of_minimal_slopes(X) < 0 || return)
+    is_quasismooth(X) && return
+    gorenstein_index(X) == ι || return
+    push!(res, normal_form(X))
+end
+
+# All surfaces with l = ((l01, l02), l1, l2) and Gorenstein index ι. Up to
+# admissible operations, 0 ≤ d1 < l1 and 0 ≤ d2 < l2, and the orders of the
+# local class groups at x⁺ and x⁻ are
+#   a ι⁺ =   l1 l2 d01 + l01 (l2 d1 + l1 d2),
+#   b ι⁻ = -(l1 l2 d02 + l02 (l2 d1 + l1 d2)).
+# By Cramer's rule, the last coordinates of ι⁺ u⁺ and ι⁻ u⁻ are N⁺ / a and N⁻ / b,
+# where N^± = l0j l1 + l0j l2 + l1 l2 (1 - l0j) for j = 1, 2 respectively.
+function classify_ee_with_fixed_l!(res, ι :: T, l01, l02, l1, l2) where {T <: Integer}
+    N(l0) = abs(l0 * l1 + l0 * l2 + l1 * l2 * (1 - l0))
+    ιs = divisors(ι)
+    for ιp in ιs, ιm in ιs, a in divisors(N(l01)), b in divisors(N(l02)), d1 = 0 : l1 - 1, d2 = 0 : l2 - 1
+        s = l2 * d1 + l1 * d2
+        add_if_valid!(res, ι, EE, [[l01, l02], [l1], [l2]],
+                      [[(a * ιp - l01 * s) // (l1 * l2), -(b * ιm + l02 * s) // (l1 * l2)], [d1], [d2]])
+    end
+end
+
+# The cases of non-quasismooth surfaces follow Proposition 6.13 of [HaHaHaSp25],
+# with the defining matrices written as defining triples. Conditions on ι_h
+# not entering the defining data are left to `add_if_valid!`.
+
+function classify_by_gorenstein_index(ι :: T, ::Val{eAeD}) where {T <: Integer}
+    res, ιs = Set{CStarSurface{T}}(), divisors(ι)
+    for ιp in ιs, ιm in ιs, ιh in ιs, b in (-2, -4)
+        for a in (1, 2, 4), c in divisors(a * ιp - b * ιm)
+            y = (b * ιm + 4c * ιh) // (a * ιp)
+            add_if_valid!(res, ι, EE, [[1, y], [2], [2]], [[0, -c * ιh], [a * ιp // 2 - 1], [1]])
+        end
+        for a in divisors(4ιh - b * ιm)
+            y = (2a * ιp - b * ιm) // (2ιh)
+            add_if_valid!(res, ι, EE, [[1, 2], [y], [2]], [[0, -ιh], [a * ιp // 2 - (2a * ιp - b * ιm) // (4ιh)], [1]])
+        end
+    end
+    return collect(res)
+end
+
+function classify_by_gorenstein_index(ι :: T, ::Val{eAeE}) where {T <: Integer}
+    res = Set{CStarSurface{T}}()
+    for (l01, l02, l1, l2) in [(1,3,3,2), (1,4,3,2), (1,5,3,2), (1,3,4,2),
+                               (1,3,5,2), (1,2,3,3), (1,2,4,3), (1,2,5,3)]
+        classify_ee_with_fixed_l!(res, ι, l01, l02, l1, l2)
+    end
+    return collect(res)
+end
+
+function classify_by_gorenstein_index(ι :: T, ::Val{eDeD}) where {T <: Integer}
+    res, ιs = Set{CStarSurface{T}}(), divisors(ι)
+    for ιp in ιs, ιm in ιs, a in (2, 4), b in (-2, -4)
+        n = a * ιp - b * ιm
+        if iseven(n)
+            for c in divisors(n ÷ 2)
+                add_if_valid!(res, ι, EE, [[2, 2], [n // 2c], [2]], [[-1, -c - 1], [a * ιp // 4], [1]])
+            end
+        end
+        if n % 4 == 0
+            for ιh in ιs, c in divisors(n ÷ 4), y = 2 : cld(4c * ιh - a * ιp, -b * ιm) - 1
+                l02 = (y * b * ιm + 4c * ιh) // (a * ιp)
+                add_if_valid!(res, ι, EE, [[y, l02], [2], [2]], [[a * ιp // 4 - y, b * ιm // 4 - l02], [1], [1]])
+            end
+        end
+    end
+    # The table in [HaHaHaSp25] has b = 2, 4 here, while its proof has b < 0,
+    # so we try both signs.
+    for ιp in ιs, ιm in ιs, a in (2, 4), b in (-4, -2, 2, 4)
+        n = a * ιp + b * ιm
+        n > 0 && n % 4 == 0 || continue
+        for y in divisors(n ÷ 4)
+            add_if_valid!(res, ι, EE, [[1, 1], [y], [2], [2]], [[0, -n // 4y], [(a * ιp - 4y) // 4], [1], [1]])
+        end
+    end
+    return collect(res)
+end
+
+function classify_by_gorenstein_index(ι :: T, ::Val{eDeE}) where {T <: Integer}
+    res = Set{CStarSurface{T}}()
+    for (l01, l02, l1, l2) in [(2,3,3,2), (2,3,4,2), (2,3,5,2), (2,4,3,2), (2,5,3,2)]
+        classify_ee_with_fixed_l!(res, ι, l01, l02, l1, l2)
+    end
+    return collect(res)
+end
+
+function classify_by_gorenstein_index(ι :: T, ::Val{eEeE}) where {T <: Integer}
+    res, ιs = Set{CStarSurface{T}}(), divisors(ι)
+    for (l01, l02, l1, l2) in [(2,2,3,3), (2,2,4,3), (2,2,5,3), (3,3,3,2), (3,4,3,2), (3,5,3,2),
+                               (4,4,3,2), (4,5,3,2), (5,5,3,2), (3,3,4,2), (3,3,5,2)]
+        classify_ee_with_fixed_l!(res, ι, l01, l02, l1, l2)
+    end
+    # The table in [HaHaHaSp25] has b > 0 here, while its proof has b < 0,
+    # so we try both signs.
+    for ιp in ιs, ιm in ιs, e = 1 : 2, z = 3 : 5, a in divisors(6 - z), b in [divisors(6 - z) ; -divisors(6 - z)]
+        add_if_valid!(res, ι, EE, [[1, 1], [z], [3], [2]], [[0, -(a * ιp + b * ιm) // 6z], [(a * ιp - 2z * e - 3z) // 6], [e], [1]])
+    end
+    return collect(res)
+end
+
+function classify_by_gorenstein_index(ι :: T, ::Val{eDp}) where {T <: Integer}
+    res, ιs = Set{CStarSurface{T}}(), divisors(ι)
+    for ιp in ιs, ιP in ιs, a in (2, 4)
+        n = ιP * (a * ιp + 4)
+        n % 4 == 0 || continue
+        for y in divisors(n ÷ 4)
+            add_if_valid!(res, ι, EP, [[y], [2], [2]], [[a * ιp // 4 - y], [1], [1]])
+        end
+    end
+    return collect(res)
+end
+
+function classify_by_gorenstein_index(ι :: T, ::Val{eEp}) where {T <: Integer}
+    res, ιs = Set{CStarSurface{T}}(), divisors(ι)
+    for ιp in ιs, z = 3 : 5, e = 1 : 2, a in divisors(6 - z)
+        add_if_valid!(res, ι, EP, [[z], [3], [2]], [[(a * ιp - (2e + 3) * z) // 6], [e], [1]])
+    end
+    return collect(res)
+end
+
