@@ -125,3 +125,13 @@ end
         @test all(X -> is_del_pezzo(X) && log_canonicity(X) ≥ 1 // k && is_combinatorially_minimal(X), Xs)
     end
 end
+
+@testset "1/k-log canonical surfaces" begin
+    # Theorem 12.9 of [HaHaSp25].
+    for (k, n) in [(1, 34), (2, 1237)]
+        Xs = classify_log_canonical(k)
+        @test length(Xs) == n
+        @test allunique(Xs)
+        @test all(X -> is_del_pezzo(X) && log_canonicity(X) ≥ 1 // k, Xs)
+    end
+end

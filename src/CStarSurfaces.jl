@@ -22,5 +22,6 @@ include("CStarSurface/FixedPoint/Hyperbolic.jl")
 include("Classifications/picard_index.jl")
 include("Classifications/gorenstein_index.jl")
 include("Classifications/combinatorially_minimal.jl")
+include("Classifications/log_canonical.jl")
 
 end

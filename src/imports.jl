@@ -35,4 +35,6 @@ import RationalPolygons:
     is_smooth,
     classify_polygons_genus_one,
     euclidean_area,
-    number_of_vertices
+    number_of_vertices,
+    convex_hull,
+    contains_in_interior

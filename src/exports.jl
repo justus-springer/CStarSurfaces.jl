@@ -16,6 +16,7 @@ export case
 export class_group
 export classify_by_gorenstein_index
 export classify_combinatorially_minimal
+export classify_log_canonical
 export classify_by_picard_index
 export classify_ee_from_l0
 export classify_ee_from_ls
